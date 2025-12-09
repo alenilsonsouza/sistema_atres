@@ -1,0 +1,510 @@
+@use "reset";
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+
+$primary: #2c66a7;
+$secondary: #a0a5af;
+html {
+    font-size: 62.5%;
+}
+body {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.6rem;
+}
+.shadow {
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+input,
+select,
+textarea {
+    font-family: inherit;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    color: #000;
+    width: 100%;
+    border: 1px solid $primary;
+    text-transform: uppercase;
+}
+input[type="password"],
+input[type="email"] {
+    text-transform: none;
+}
+::placeholder {
+    font-family: inherit;
+    color: #ccc;
+}
+button {
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    background-color: $primary;
+    color: #fff;
+    text-transform: uppercase;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    &:hover {
+        background-color: $secondary;
+    }
+}
+.infoDetalhes {
+    margin-bottom:15px;
+    padding: 15px;
+    margin-top:15px;
+    p{
+        margin-bottom:5px;
+    }
+}
+.nesteMes {
+    margin-bottom: 15px;
+    .nesteMesItems {
+        display: flex;
+        gap: 15px;
+        .nesteMes-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: $primary;
+            .nesteMes-item-title {
+                font-size: 1.2rem;
+                color:#fff
+            }
+            .nesteMes-item-value {
+                font-size: 2.2rem;
+                font-weight: bold;
+                color:#fff;
+            }
+        }
+    }
+}
+.vistoriaVencidas{
+    margin-bottom: 15px;
+    .vistoriaVencidasItems {
+        display: flex;
+        gap: 15px;
+        .vistoriaVencidas-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: $primary;
+            .vistoriaVencidas-item-title {
+                font-size: 1.2rem;
+                color:#fff
+            }
+            .vistoriaVencidas-item-value {
+                font-size: 2.2rem;
+                font-weight: bold;
+                color:#fff;
+            }
+            .vistoriaVencidas-item-link {
+                a {
+                    color:#fff;
+                    text-decoration: none;
+                    font-size: 1.2rem;
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+// ========================================
+// ESTRUTURA
+// ========================================
+
+.header {
+    height: 64px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+    .logo {
+        height: 100%;
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+    .menuUser {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        a {
+            display: block;
+            padding: 10px;
+            border-radius: 3px;
+            background-color: $primary;
+            color: #fff;
+            &.active,
+            &:hover {
+                background-color: $secondary;
+            }
+        }
+    }
+}
+.mainContent {
+    display: flex;
+    min-height: calc(100vh - (64px + 55px));
+}
+.menu {
+    width: 250px;
+    background-color: $primary;
+    position: relative;
+    .hamburgue {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        background-color: $primary;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        right: -40px;
+        div {
+            width: 60%;
+            height: 2px;
+            background-color: #fff;
+        }
+    }
+    ul {
+        a {
+            color: #fff;
+            display: block;
+            padding: 7px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.4rem;
+            &:hover,
+            &.active {
+                background-color: #ccc;
+                color: $primary;
+            }
+        }
+    }
+}
+.main {
+    flex: 1;
+    padding: 20px;
+    width: 100%;
+    background: #ceebf5;
+    background: linear-gradient(145deg, rgba(206, 235, 245, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+.footer {
+    background-color: #222222;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    .dev {
+        font-size: 1rem;
+    }
+    .version {
+        font-size: 1rem;
+    }
+}
+h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+}
+h2 {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+h1,
+h2 {
+    color: $primary;
+}
+h3 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 30px 0 20px 0;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    .inputItem {
+        &.column {
+            grid-column: 1/4;
+        }
+    }
+}
+.containerAllLogin {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, rgba(44, 102, 167, 1) 0%, rgba(160, 165, 175, 1) 100%);
+}
+.areaLogin {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    @extend .shadow;
+    .logo {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+    }
+    h1 {
+        text-align: center;
+    }
+}
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    a {
+        background-color: $primary;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 5px;
+        &:hover {
+            background-color: $secondary;
+        }
+    }
+}
+.btn {
+    background-color: $primary;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    &:hover {
+        background-color: $secondary;
+    }
+    &:link {
+        margin-bottom:10px;
+        display: inline-block;
+    }
+    &.btn-alert {
+        background-color: red;
+    }
+}
+.area-pesquisa {
+    margin-bottom: 15px;
+    .inputs-search {
+        display: flex;
+        gap: 15px;
+        .text {
+            flex: 1;
+        }
+        input {
+            margin-bottom: 0;
+        }
+    }
+}
+.telefoneContentBox,
+.emailContentBox{
+    display: flex;
+    gap:15px;
+    align-items: center;
+    .content {
+        flex:1;
+    }
+    .btn-alert {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top:10px;
+        
+    }
+
+}
+.maiuscula{
+    text-transform: uppercase;
+}
+.enderecoContentBox {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    .form-grid {
+        flex:1;
+
+    }
+    .btn-alert {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+
+.table {
+    overflow-x: auto;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    width: 100%;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    th {
+        background-color: $primary;
+        color: #fff;
+        text-align: left;
+    }
+    td,
+    th {
+        padding: 8px;
+        font-size: 1.3rem;
+        border: 1px solid #999;
+    }
+    tr {
+        border-bottom: 1px solid #222;
+        &:nth-child(2n + 1) {
+            background-color: #ccc;
+        }
+    }
+}
+.menuUser-mobile,
+.menu-burguerMobile {
+    display: none;
+}
+.paginacao {
+    margin-bottom: 10px;
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        .page-item {
+            background-color: $secondary;
+            color: #fff;
+            &.active {
+                background-color: $primary;
+                color: #fff;
+            }
+            &.disabled {
+                display: none;
+            }
+            .page-link {
+                display: flex;
+                padding: 10px;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    }
+}
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    background-color: red;
+    color: #fff;
+    &.alert-success {
+        background-color:green;
+        &::before {
+            content: '✅';
+        }
+    }
+    &.alert-danger {
+        &::before {
+            content: '❕'
+        }
+    }
+}
+.itemsMenu {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(4, 1fr);
+
+    .itemsMenu-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        background-color: $primary;
+        color: #fff;
+        border-radius: 10px;
+        box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+        &:hover {
+            background-color: $secondary;
+            color: #000;
+        }
+    }
+}
+.filtros {
+    margin-bottom:20px;
+    .btn-filter {
+        width: 200px;
+    }
+}
+@media screen and (max-width: 800px) {
+    .form-grid {
+        display: block;
+    }
+    .itemsMenu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header .menuUser {
+        display: none;
+    }
+    .menu-burguerMobile {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        border: 2px solid $primary;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        div {
+            width: 60%;
+            height: 1px;
+            background-color: $primary;
+        }
+    }
+    .menuUser-mobile {
+        position: absolute;
+        display: none;
+        flex-direction: column;
+        top: 65px;
+        right: 0;
+        background-color: $primary;
+        gap: 5px;
+        a {
+            display: block;
+            padding: 10px 20px;
+            color: #fff;
+        }
+    }
+    .menu {
+        position: absolute;
+    }
+}
+@media screen and (max-width: 600px) {
+    .userInfo {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .itemsMenu {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
